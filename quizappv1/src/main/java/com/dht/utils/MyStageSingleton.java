@@ -5,7 +5,6 @@
 package com.dht.utils;
 
 import com.dht.quizappv1.App;
-import com.dht.utils.themes.ThemeAbstractFactory;
 import com.dht.utils.themes.ThemeManager;
 import java.io.IOException;
 import javafx.fxml.FXMLLoader;
@@ -23,29 +22,29 @@ public class MyStageSingleton {
 
     private MyStageSingleton() {
         this.stage = new Stage();
-        stage.setTitle("Quiz App");
+        this.stage.setTitle("Quiz App");
     }
 
     public static MyStageSingleton getInstance() {
         if (instance == null) {
             instance = new MyStageSingleton();
         }
-        return instance;
 
+        return instance;
     }
 
     public void showStage(String fxml) {
         if (!this.stage.isShowing()) {
-            Scene scene;
             try {
-                scene = new Scene(new FXMLLoader(App.class.getResource(fxml+ ".fxml")).load());
+                Scene scene = new Scene(new FXMLLoader(App.class.getResource(fxml + ".fxml")).load());
+                
                 ThemeManager.applyTheme(scene);
+                
                 this.stage.setScene(scene);
                 this.stage.show();
             } catch (IOException ex) {
-                ex.printStackTrace();
+                System.err.println(ex.getMessage());
             }
-
         }
     }
 }

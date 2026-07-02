@@ -28,8 +28,7 @@ public class PrimaryController implements Initializable {
     }
     
     public void manageQuestions(ActionEvent e) {
-      MyStageSingleton.getInstance().showStage("questions");
-        
+        MyStageSingleton.getInstance().showStage("questions");
     }
     
     public void practice(ActionEvent e) {
